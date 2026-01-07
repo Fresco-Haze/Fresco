@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fresco{% endblock %} - Secure Shopping</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+    <!-- Stripe JS -->
+    {% block head_scripts %}{% endblock %}
+</head>
+
+<body>
+    <header>
+        <nav>
+            <!-- Left Side: Logo & Links -->
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <h1><a href="{{ url_for('index') }}" style="text-decoration:none; color:inherit;">Fresco</a></h1>
+
+                {% if 'user_id' in session %}
+                <div style="display: flex; gap: 20px;">
+                    <a href="{{ url_for('index') }}" class="nav-link">Browse</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                    {% if session.get('is_global_admin') %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="nav-link" style="color: var(--danger);">Admin
+                        Panel</a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Side: Settings Dropdown -->
+            <div style="display: flex; align-items: center;">
+                <div class="dropdown dropdown-left">
+                    <button onclick="toggleDropdown()" class="nav-btn" title="Options"
+                        style="font-size: 1.5rem; padding: 4px 12px; line-height: 1;">⋮</button>
+                    <div id="myDropdown" class="dropdown-content">
+                        <button onclick="toggleTheme()">
+                            <span>Theme</span>
+                            <span id="theme-icon">🌙</span>
+                        </button>
+
+                        {% if 'user_id' in session %}
+                        <a href="{{ url_for('settings') }}">
+                            <span>Settings</span>
+                            <span>👤</span>
+                        </a>
+                        {% endif %}
+
+                        {% if 'user_id' in session %}
+                        <a href="{{ url_for('logout') }}" style="color: var(--danger);">Logout</a>
+                        {% else %}
+                        <a href="{{ url_for('login') }}">Login</a>
+                        <a href="{{ url_for('register') }}">Register</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flashes">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Fresco. Secure Escrow Payments.</p>
+    </footer>
+
+    <script>
+        // Dropdown Logic
+        function toggleDropdown() {
+            document.getElementById("myDropdown").classList.toggle("show");
+        }
+
+        // Close dropdown if clicked outside
+        window.onclick = function (event) {
+            if (!event.target.matches('.nav-btn')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        // Theme Toggle Logic
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                icon.textContent = theme === 'light' ? '☀️' : '🌙';
+            }
+        }
+
+        // Load Saved Theme
+        (function () {
+            const savedTheme = localStorage.getItem('theme') || 'dark'; // Default to dark
+            document.body.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        })();
+    </script>
+</body>
+
+</html>

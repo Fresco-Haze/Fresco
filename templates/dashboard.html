@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div
+        style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <h2>My Dashboard</h2>
+        <span style="color:var(--text-muted);">Welcome, {{ user.username }}</span>
+    </div>
+
+    <h3>Your Orders</h3>
+    {% if orders %}
+    <div class="dashboard-grid" style="margin-top: 20px;">
+        {% for order in orders %}
+        <div class="order-item">
+            <div>
+                <h4 style="font-size: 1.1rem; margin-bottom: 5px;">{{ order.product.name }}</h4>
+                <div style="flex: 1;">
+                    <h4>Order #{{ order.id }} - {{ order.product.name }}</h4>
+                    <p class="text-muted">Amount: Kshs {{ "%.2f"|format(order.amount) }} | Status: <span
+                            class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span></p>
+                </div>
+            </div>
+
+            <div style="display: flex; alignItems: center; gap: 20px;">
+                <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
+
+                {% if order.status == "Paid" %}
+                <form action="{{ url_for('confirm_delivery', order_id=order.id) }}" method="post" style="margin:0;">
+                    <button type="submit" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">
+                        Confirm Delivery
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+        <p>You haven't placed any orders yet.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary" style="margin-top: 16px;">Start Shopping</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

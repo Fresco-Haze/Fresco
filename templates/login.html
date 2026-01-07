@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+    <div class="card" style="width: 100%; max-width: 450px;">
+        <h2 style="margin-bottom: 24px; text-align: center;">Welcome Back</h2>
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="email" style="display:block; margin-bottom:8px; font-weight:500;">Email Address</label>
+                <input type="email" name="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" style="display:block; margin-bottom:8px; font-weight:500;">Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Log In</button>
+        </form>
+        <p style="margin-top: 20px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            Don't have an account? <a href="{{ url_for('register') }}" style="color: var(--primary);">Sign Up</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
