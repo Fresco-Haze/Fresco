@@ -265,7 +265,7 @@ def checkout_page(product_id):
     # Create Stripe Intent for Card Payments (Default)
     intent = stripe.PaymentIntent.create(
         amount=int(product.price * 100),
-        currency='usd',
+        currency='kes',
         capture_method='manual',
         metadata={
             'product_id': str(product.id), 
