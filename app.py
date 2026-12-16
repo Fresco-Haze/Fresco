@@ -26,7 +26,7 @@ import json
 from mpesa_utils import mpesa_stk_push
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "shifu_test_key")
+app.secret_key = os.environ["SECRET_KEY"]
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 db = SQLAlchemy(app)
 
@@ -34,7 +34,7 @@ stripe.api_key = os.environ.get("STRIPE_SECRET_KEY", "sk_test_YOUR_TEST_KEY")
 
 # Admin Configuration
 ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD = "SecretPass123!" # Hardcoded for simplicity as requested
+ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
 
 # Helper for Activity Log
 def log_activity(action, user_id=None):
@@ -422,4 +422,7 @@ def logout():
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
+
+
+    
