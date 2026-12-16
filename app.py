@@ -28,7 +28,7 @@ from mpesa_utils import mpesa_stk_push
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///database.db')
 db = SQLAlchemy(app)
 
 stripe.api_key = os.environ.get("STRIPE_SECRET_KEY", "sk_test_YOUR_TEST_KEY")

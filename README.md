@@ -41,7 +41,14 @@ Order states: `Pending -> Paid -> Completed`, with `Failed` and `Refunded` as si
 
 ## Testing
 
-There is no automated test suite yet. Flows are checked by hand, using Stripe's test card `4242 4242 4242 4242` and M-Pesa mock mode.
+A pytest suite covers the M-Pesa callback, the escrow release rules, order ownership and login. It uses an in-memory database and never calls Stripe or Daraja.
+
+```
+.\venv\Scripts\python -m pip install -r requirements-dev.txt
+.\venv\Scripts\python -m pytest
+```
+
+Card and M-Pesa checkout are still checked by hand, using Stripe's test card `4242 4242 4242 4242` and M-Pesa mock mode.
 
 ## Usage
 
