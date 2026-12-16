@@ -22,7 +22,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy.exc import IntegrityError
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 from mpesa_utils import mpesa_stk_push
 
@@ -75,7 +75,7 @@ def admin_order_action(order_id, action):
     if not session.get('is_global_admin'):
         return "Unauthorized", 403
         
-    order = Order.query.get(order_id)
+    order = db.session.get(Order, order_id)
     if not order:
         flash("Order not found", "danger")
         return redirect(url_for('admin_dashboard'))
@@ -175,7 +175,7 @@ class ActivityLog(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, nullable=True) # None for system actions or admin if generic
     action = db.Column(db.String(200), nullable=False)
-    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    timestamp = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
 
 # --- ROUTES ---
 @app.route('/')
@@ -185,7 +185,7 @@ def index():
 
 @app.route('/product/<int:id>')
 def product(id):
-    product = Product.query.get(id)
+    product = db.session.get(Product, id)
     return render_template('product.html', product=product)
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -227,7 +227,7 @@ def login():
 def dashboard():
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    user = User.query.get(session['user_id'])
+    user = db.session.get(User, session['user_id'])
     orders = Order.query.filter((Order.buyer_id==user.id) | (Order.seller_id==user.id)).order_by(Order.id.desc()).all()
     return render_template('dashboard.html', user=user, orders=orders)
 
@@ -236,7 +236,7 @@ def settings():
     if 'user_id' not in session:
         return redirect(url_for('login'))
         
-    user = User.query.get(session['user_id'])
+    user = db.session.get(User, session['user_id'])
     
     if request.method == 'POST':
         username = request.form.get('username')
@@ -272,12 +272,12 @@ def checkout_page(product_id):
         flash("Please log in to purchase.", "warning")
         return redirect(url_for('login'))
     
-    product = Product.query.get(product_id)
+    product = db.session.get(Product, product_id)
     if not product:
         flash("Product not found.", "danger")
         return redirect(url_for('index'))
         
-    buyer = User.query.get(session['user_id'])
+    buyer = db.session.get(User, session['user_id'])
     
     # Create Stripe Intent for Card Payments (Default)
     intent = stripe.PaymentIntent.create(
@@ -313,7 +313,7 @@ def pay_mpesa(order_id):
     if 'user_id' not in session:
         return {"error": "Unauthorized"}, 401
         
-    order = Order.query.get(order_id)
+    order = db.session.get(Order, order_id)
     if not order:
         return {"error": "Order not found"}, 404
 
@@ -379,14 +379,14 @@ def mpesa_callback(token):
 
 @app.route('/check_order_status/<int:order_id>')
 def check_order_status(order_id):
-    order = Order.query.get(order_id)
+    order = db.session.get(Order, order_id)
     if not order or order.buyer_id != session.get('user_id'):
         return {"status": "Unknown"}, 404
     return {"status": order.status}
 
 @app.route('/payment_success/<int:order_id>')
 def payment_success(order_id):
-    order = Order.query.get(order_id)
+    order = db.session.get(Order, order_id)
     if not order or order.buyer_id != session.get('user_id'):
         flash("Order not found.", "danger")
         return redirect(url_for('dashboard'))
@@ -408,7 +408,7 @@ def payment_success(order_id):
 
 @app.route('/confirm_delivery/<int:order_id>', methods=['POST'])
 def confirm_delivery(order_id):
-    order = Order.query.get(order_id)
+    order = db.session.get(Order, order_id)
     if not order or order.buyer_id != session.get('user_id'):
         flash("Unauthorized!", "danger")
         return redirect(url_for('dashboard'))
