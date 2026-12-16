@@ -81,24 +81,41 @@ def admin_order_action(order_id, action):
         return redirect(url_for('admin_dashboard'))
         
     if action == 'release':
-        # Manual Release Logic
-        if order.payment_method == 'Card' and order.status != 'Completed':
+        if order.status != "Paid":
+            flash("Only paid orders can be released.", "warning")
+            return redirect(url_for('admin_dashboard'))
+        if order.payment_method == 'Card':
             try:
                 stripe.PaymentIntent.capture(order.stripe_payment_intent)
-            except:
-                pass # Already captured or error, proceed to mark complete
+            except Exception as e:
+                flash(f"Capture failed, order unchanged: {e}", "danger")
+                return redirect(url_for('admin_dashboard'))
         order.status = "Completed"
         order.is_frozen = False
+        order.is_disputed = False
         log_activity(f"Admin manually released Order #{order.id}")
-        flash(f"Order #{order.id} manually released.", "success")
-        
+        flash(f"Order #{order.id} released.", "success")
+
     elif action == 'refund':
+        card = order.payment_method == 'Card'
+        if order.status != "Paid" and not (card and order.status == "Pending"):
+            flash("There is no payment to refund.", "warning")
+            return redirect(url_for('admin_dashboard'))
+        if card:
+            try:
+                stripe.PaymentIntent.cancel(order.stripe_payment_intent)
+            except Exception as e:
+                flash(f"Stripe cancel failed, order unchanged: {e}", "danger")
+                return redirect(url_for('admin_dashboard'))
+            message = f"Order #{order.id} refunded. The card hold is cancelled."
+        else:
+            message = f"Order #{order.id} marked refunded. Send the M-Pesa money back manually."
         order.status = "Refunded"
         order.is_frozen = False
-        # In real app, trigger Stripe refund here
+        order.is_disputed = False
         log_activity(f"Admin refunded Order #{order.id}")
-        flash(f"Order #{order.id} marked as Refunded.", "warning")
-        
+        flash(message, "warning")
+
     elif action == 'dispute':
         order.is_disputed = True
         order.is_frozen = True

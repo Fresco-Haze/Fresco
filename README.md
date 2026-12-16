@@ -26,7 +26,7 @@ A buyer pays for a product, the order stays held, and the payment is completed o
 ### Admin
 
 - View orders and recent activity
-- Release an order, mark it refunded, flag a dispute or resolve it
+- Release a paid order, refund it, flag a dispute or resolve it
 - A frozen or disputed order can't be confirmed by the buyer
 
 ## Architecture
@@ -41,7 +41,7 @@ Order states: `Pending -> Paid -> Completed`, with `Failed` and `Refunded` as si
 
 ## Testing
 
-A pytest suite covers the M-Pesa callback, the escrow release rules, order ownership and login. It uses an in-memory database and never calls Stripe or Daraja.
+A pytest suite covers the M-Pesa callback, the escrow release rules, order ownership, admin actions and login. It uses an in-memory database and never calls Stripe or Daraja.
 
 ```
 .\venv\Scripts\python -m pip install -r requirements-dev.txt
@@ -84,8 +84,7 @@ Open http://127.0.0.1:5000. The admin login is at `/secret-admin-login`, usernam
 ## Known limitations
 
 - **M-Pesa is not true escrow.** The money reaches the business shortcode immediately; Fresco only tracks the order status.
-- Admin "refund" changes the status only. No money is returned.
-- Admin "release" marks an order completed even if the card capture fails.
+- M-Pesa refunds are manual. Card refunds only cancel a hold that has not been captured.
 - Card authorizations expire (typically after about 7 days), so late confirmations can fail.
 - No seller payouts or commission.
 - No CSRF protection on forms.
