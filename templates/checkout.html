@@ -7,49 +7,49 @@
 {% endblock %}
 
 {% block content %}
-<div style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
-  <div class="card" style="width: 100%; max-width: 500px;">
-    <h2 style="margin-bottom: 8px; text-align: center;">Secure Checkout</h2>
-    <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px;">
+<div class="center-page">
+  <div class="card-checkout card">
+    <h2 class="title-checkout">Secure Checkout</h2>
+    <p class="buyer">
       Buying: <strong>{{ order.product.name }}</strong>
     </p>
 
     <h3>Order Summary</h3>
-    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+    <div class="line">
       <span>{{ order.product.name }}</span>
       <span>Kshs {{ "%.2f"|format(order.product.price) }}</span>
     </div>
-    <hr style="border-color: var(--border-color); margin: 16px 0;">
-    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem;">
+    <hr class="divider">
+    <div class="line-total">
       <span>Total</span>
       <span>Kshs {{ "%.2f"|format(order.product.price) }}</span>
     </div>
 
     <div
-      style="background-color: rgba(15, 118, 110, 0.1); padding: 15px; border-radius: var(--radius); margin-bottom: 25px; text-align: center;">
-      <p style="font-size: 0.9rem; color: var(--text-muted);">Amount to Hold</p>
-      <p style="font-size: 2rem; font-weight: 700; color: var(--text-main);">Kshs {{ "%.2f"|format(order.amount) }}</p>
+      class="hold-box">
+      <p class="hold-label">Amount to Hold</p>
+      <p class="hold-amount">Kshs {{ "%.2f"|format(order.amount) }}</p>
     </div>
 
 
-    <div style="margin-bottom: 20px; display: flex; gap: 10px;">
-      <button id="btn-card" class="btn btn-primary" style="flex: 1;" onclick="showPayment('card')">Credit Card</button>
-      <button id="btn-mpesa" class="btn" style="flex: 1; background: #22c55e; color: white;"
+    <div class="pay-tabs">
+      <button id="btn-card" class="fill btn btn-primary" onclick="showPayment('card')">Credit Card</button>
+      <button id="btn-mpesa" class="tab-mpesa btn"
         onclick="showPayment('mpesa')">M-Pesa</button>
     </div>
 
     <!-- CARD FORM -->
     <div id="card-section">
       <form id="payment-form">
-        <label for="card-element" style="display:block; margin-bottom:10px; font-weight:500;">Card Details</label>
+        <label for="card-element" class="field-label-lg">Card Details</label>
         <div id="card-element">
           <!-- Elements will create input elements here -->
         </div>
 
         <!-- We'll put the error messages in this element -->
-        <div id="card-errors" role="alert" style="color: var(--danger); font-size: 0.9rem; margin-bottom: 20px;"></div>
+        <div id="card-errors" role="alert" class="card-errors"></div>
 
-        <button id="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.1rem;">
+        <button id="submit" class="btn-pay btn btn-primary">
           Confirm Card Payment
         </button>
       </form>
@@ -58,20 +58,20 @@
     <!-- M-PESA FORM -->
     <div id="mpesa-section" style="display: none;">
       <div class="form-group">
-        <label for="mpesa-phone" style="display:block; margin-bottom:10px; font-weight:500;">M-Pesa Phone Number</label>
+        <label for="mpesa-phone" class="field-label-lg">M-Pesa Phone Number</label>
         <input type="text" id="mpesa-phone" placeholder="07XX XXX XXX" required>
       </div>
-      <button id="mpesa-submit" class="btn"
-        style="width: 100%; padding: 14px; font-size: 1.1rem; background: #22c55e; color: white;">
+      <button id="mpesa-submit" class="btn-mpesa btn"
+       >
         Pay with M-Pesa
       </button>
       <div id="mpesa-status" style="margin-top: 20px; text-align: center; display: none;">
         <p id="mpesa-msg"></p>
-        <div class="spinner" style="margin: 10px auto;"></div>
+        <div class="spinner-space spinner"></div>
       </div>
     </div>
 
-    <p style="margin-top: 20px; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
+    <p class="secure-note">
       Your payment is secure. Funds are held in escrow until you confirm delivery.
     </p>
   </div>

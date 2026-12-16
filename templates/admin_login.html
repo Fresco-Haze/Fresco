@@ -3,9 +3,9 @@
 {% block title %}Admin Login{% endblock %}
 
 {% block content %}
-<div class="card" style="max-width: 400px; margin: 40px auto; padding: 40px;">
+<div class="panel-narrow card">
     <h2>Admin Login</h2>
-    <p style="color:var(--text-muted); margin-bottom: 24px;">Restricted Area</p>
+    <p class="subtitle">Restricted Area</p>
 
     <form method="post">
         <div class="form-group">
@@ -16,7 +16,7 @@
             <label>Password</label>
             <input type="password" name="password" required>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%">Authenticate</button>
+        <button type="submit" class="full btn btn-primary">Authenticate</button>
     </form>
 </div>
 {% endblock %}

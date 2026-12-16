@@ -3,34 +3,34 @@
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block content %}
-<div class="card" style="display: flex; gap: 40px; align-items: flex-start; margin-top: 40px;">
-    <div class="product-image-placeholder"
-        style="flex: 1; height: 400px; padding: 0; background: transparent; border: none;">
+<div class="product-layout card">
+    <div class="image-frame-lg product-image-placeholder"
+       >
         <img src="{{ url_for('static', filename='img/' + product.image_file) }}" alt="{{ product.name }}"
-            style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg);">
+            class="cover-shadow">
     </div>
-    <div style="flex: 1;">
+    <div class="fill">
         <h1>{{ product.name }}</h1>
-        <p class="price" style="font-size: 2rem; color: var(--primary); font-weight: 700; margin-bottom: 16px;">
+        <p class="price-lg price">
             Kshs {{ "%.2f"|format(product.price) }}
         </p>
-        <p style="color: var(--text-muted); margin-bottom: 32px; font-size: 1.1rem; line-height: 1.8;">
+        <p class="description">
             {{ product.description }}
         </p>
 
         {% if 'user_id' in session %}
-        <a href="{{ url_for('checkout_page', product_id=product.id) }}" class="btn btn-primary"
-            style="width: 100%; padding: 16px; font-size: 1.1rem; display: block; text-align: center;">
+        <a href="{{ url_for('checkout_page', product_id=product.id) }}" class="btn-buy btn btn-primary"
+           >
             Buy Now with Escrow
         </a>
-        <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); text-align: center;">
-            <span style="color: var(--success);">✔</span> Secure Payment &middot;
-            <span style="color: var(--success);">✔</span> Money Held Safely
+        <p class="assurance">
+            <span class="text-success">✔</span> Secure Payment &middot;
+            <span class="text-success">✔</span> Money Held Safely
         </p>
         {% else %}
         <div
-            style="background-color: rgba(99, 102, 241, 0.1); padding: 20px; border-radius: var(--radius); text-align: center;">
-            <p style="margin-bottom: 16px;">Please log in to purchase this item safely.</p>
+            class="login-box">
+            <p class="mb-sm">Please log in to purchase this item safely.</p>
             <a href="{{ url_for('login') }}" class="btn btn-primary">Log In to Buy</a>
         </div>
         {% endif %}

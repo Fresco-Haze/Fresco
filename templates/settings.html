@@ -3,9 +3,9 @@
 {% block title %}Settings{% endblock %}
 
 {% block content %}
-<div class="card" style="max-width: 500px; margin: 40px auto; padding: 40px;">
-    <h2 style="margin-bottom: 8px;">Profile Settings</h2>
-    <p style="color:var(--text-muted); margin-bottom: 24px;">Manage your account details and security.</p>
+<div class="panel-medium card">
+    <h2 class="title-tight">Profile Settings</h2>
+    <p class="subtitle">Manage your account details and security.</p>
 
     <form method="post">
         <div class="form-group">
@@ -19,18 +19,18 @@
         </div>
 
         <div class="form-group">
-            <label>New Password <small style="color:var(--text-muted); font-weight:400;">(Leave blank to keep
+            <label>New Password <small class="hint">(Leave blank to keep
                     current)</small></label>
             <input type="password" name="new_password" placeholder="••••••••">
         </div>
 
-        <div style="margin-top: 32px;">
-            <button type="submit" class="btn btn-primary" style="width:100%">Save Changes</button>
+        <div class="mt-xl">
+            <button type="submit" class="full btn btn-primary">Save Changes</button>
         </div>
     </form>
 
-    <div style="margin-top: 24px; text-align: center;">
-        <a href="{{ url_for('dashboard') }}" style="color:var(--text-muted); font-size: 0.9rem;">Back to Dashboard</a>
+    <div class="mt-form">
+        <a href="{{ url_for('dashboard') }}" class="back-link">Back to Dashboard</a>
     </div>
 </div>
 {% endblock %}

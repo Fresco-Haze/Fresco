@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=5">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=6">
     <!-- Stripe JS -->
     {% block head_scripts %}{% endblock %}
 </head>
@@ -20,15 +20,15 @@
     <header>
         <nav>
             <!-- Left Side: Logo & Links -->
-            <div style="display: flex; align-items: center; gap: 24px;">
-                <h1><a href="{{ url_for('index') }}" style="text-decoration:none; color:inherit;">Fresco</a></h1>
+            <div class="row-lg">
+                <h1><a href="{{ url_for('index') }}" class="plain-link">Fresco</a></h1>
 
                 {% if 'user_id' in session %}
-                <div style="display: flex; gap: 20px;">
+                <div class="row-links">
                     <a href="{{ url_for('index') }}" class="nav-link">Browse</a>
                     <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
                     {% if session.get('is_global_admin') %}
-                    <a href="{{ url_for('admin_dashboard') }}" class="nav-link" style="color: var(--danger);">Admin
+                    <a href="{{ url_for('admin_dashboard') }}" class="text-danger nav-link">Admin
                         Panel</a>
                     {% endif %}
                 </div>
@@ -36,10 +36,10 @@
             </div>
 
             <!-- Right Side: Settings Dropdown -->
-            <div style="display: flex; align-items: center;">
+            <div class="row">
                 <div class="dropdown dropdown-left">
-                    <button onclick="toggleDropdown()" class="nav-btn" title="Options"
-                        style="font-size: 1.5rem; padding: 4px 12px; line-height: 1;">⋮</button>
+                    <button onclick="toggleDropdown()" class="kebab nav-btn" title="Options"
+                       >⋮</button>
                     <div id="myDropdown" class="dropdown-content">
                         <button onclick="toggleTheme()">
                             <span>Theme</span>
@@ -54,7 +54,7 @@
                         {% endif %}
 
                         {% if 'user_id' in session %}
-                        <a href="{{ url_for('logout') }}" style="color: var(--danger);">Logout</a>
+                        <a href="{{ url_for('logout') }}" class="text-danger">Logout</a>
                         {% else %}
                         <a href="{{ url_for('login') }}">Login</a>
                         <a href="{{ url_for('register') }}">Register</a>
@@ -84,7 +84,7 @@
         <p>&copy; 2025 Fresco. Secure Escrow Payments.</p>
     </footer>
 
-    <script src="{{ url_for('static', filename='main.js') }}?v=5"></script>
+    <script src="{{ url_for('static', filename='main.js') }}?v=6"></script>
 </body>
 
 </html>

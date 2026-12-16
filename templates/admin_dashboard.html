@@ -3,81 +3,81 @@
 {% block title %}Admin Dashboard{% endblock %}
 
 {% block content %}
-<div class="card" style="margin-bottom: 30px;">
+<div class="mb-md card">
     <h2>Admin Dashboard</h2>
-    <p style="color:var(--text-muted);">Manage transactions and system integrity.</p>
+    <p class="text-muted">Manage transactions and system integrity.</p>
 </div>
 
 <div class="card">
     <h3>Transaction Management</h3>
-    <div style="overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+    <div class="scroll-x">
+        <table class="data-table">
             <thead>
-                <tr style="text-align: left; border-bottom: 1px solid var(--border-color);">
-                    <th style="padding: 12px;">ID</th>
-                    <th style="padding: 12px;">Buyer</th>
-                    <th style="padding: 12px;">Amount</th>
-                    <th style="padding: 12px;">Status</th>
-                    <th style="padding: 12px;">Method</th>
-                    <th style="padding: 12px;">Flags</th>
-                    <th style="padding: 12px;">Actions</th>
+                <tr class="table-head">
+                    <th class="cell">ID</th>
+                    <th class="cell">Buyer</th>
+                    <th class="cell">Amount</th>
+                    <th class="cell">Status</th>
+                    <th class="cell">Method</th>
+                    <th class="cell">Flags</th>
+                    <th class="cell">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 {% for order in orders %}
-                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                    <td style="padding: 12px;">#{{ order.id }}</td>
-                    <td style="padding: 12px;">
+                <tr class="table-row">
+                    <td class="cell">#{{ order.id }}</td>
+                    <td class="cell">
                         {% if order.buyer %}{{ order.buyer.username }}{% else %}Unknown{% endif %}<br>
-                        <small style="color:var(--text-muted)">{{ order.buyer_phone or '-' }}</small>
+                        <small class="text-muted">{{ order.buyer_phone or '-' }}</small>
                     </td>
-                    <td style="padding: 12px;">Kshs {{ "%.2f"|format(order.amount) }}</td>
-                    <td style="padding: 12px;">
+                    <td class="cell">Kshs {{ "%.2f"|format(order.amount) }}</td>
+                    <td class="cell">
                         <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
                     </td>
-                    <td style="padding: 12px;">{{ order.payment_method }}</td>
-                    <td style="padding: 12px;">
+                    <td class="cell">{{ order.payment_method }}</td>
+                    <td class="cell">
                         {% if order.is_disputed %}
-                        <span style="color:var(--danger); font-weight:bold;">🚨 DISPUTED</span>
+                        <span class="flag-disputed">🚨 DISPUTED</span>
                         {% elif order.is_frozen %}
-                        <span style="color:var(--warning);">❄️ FROZEN</span>
+                        <span class="text-warning">❄️ FROZEN</span>
                         {% else %}
-                        <span style="color:var(--success);">OK</span>
+                        <span class="text-success">OK</span>
                         {% endif %}
                     </td>
-                    <td style="padding: 12px;">
-                        <div style="display: flex; gap: 8px;">
+                    <td class="cell">
+                        <div class="actions">
                             {% if not order.is_disputed and order.status != 'Completed' and order.status != 'Refunded'
                             %}
                             <form action="{{ url_for('admin_order_action', order_id=order.id, action='dispute') }}"
-                                method="post" style="margin:0">
-                                <button type="submit" class="btn btn-danger"
-                                    style="padding: 6px 12px; font-size: 0.8rem;">Flag Dispute</button>
+                                method="post" class="no-margin">
+                                <button type="submit" class="btn-sm btn btn-danger"
+                                   >Flag Dispute</button>
                             </form>
                             {% endif %}
 
                             {% if order.is_disputed %}
                             <form
                                 action="{{ url_for('admin_order_action', order_id=order.id, action='resolve_dispute') }}"
-                                method="post" style="margin:0">
-                                <button type="submit" class="btn btn-primary"
-                                    style="padding: 6px 12px; font-size: 0.8rem;">Resolve</button>
+                                method="post" class="no-margin">
+                                <button type="submit" class="btn-sm btn btn-primary"
+                                   >Resolve</button>
                             </form>
                             {% endif %}
 
                             {% if order.status == 'Paid' or order.status == 'Pending' %}
                             <form action="{{ url_for('admin_order_action', order_id=order.id, action='release') }}"
-                                method="post" style="margin:0">
-                                <button type="submit" class="btn btn-primary"
-                                    style="padding: 6px 12px; font-size: 0.8rem; background: var(--mpesa-green);">Release</button>
+                                method="post" class="no-margin">
+                                <button type="submit" class="btn-release btn btn-primary"
+                                   >Release</button>
                             </form>
                             {% endif %}
 
                             {% if order.status != 'Refunded' and order.status != 'Completed' %}
                             <form action="{{ url_for('admin_order_action', order_id=order.id, action='refund') }}"
-                                method="post" style="margin:0">
-                                <button type="submit" class="btn"
-                                    style="padding: 6px 12px; font-size: 0.8rem; border: 1px solid var(--border-color);">Refund</button>
+                                method="post" class="no-margin">
+                                <button type="submit" class="btn-refund btn"
+                                   >Refund</button>
                             </form>
                             {% endif %}
                         </div>
@@ -89,13 +89,13 @@
     </div>
 </div>
 
-<div class="card" style="margin-top: 30px;">
+<div class="mt-lg card">
     <h3>Activity Log</h3>
-    <ul style="list-style: none; margin-top: 16px;">
+    <ul class="log-list">
         {% for log in logs %}
         <li
-            style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.9rem;">
-            <span style="color: var(--primary); font-family: monospace;">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S')
+            class="log-item">
+            <span class="log-time">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S')
                 }}</span>
             &mdash;
             {{ log.action }}
