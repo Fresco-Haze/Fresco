@@ -681,3 +681,15 @@ nav a.nav-link.text-danger,
         transform: rotate(360deg);
     }
 }
+
+.btn.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+.nav-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+    cursor: pointer;
+}
