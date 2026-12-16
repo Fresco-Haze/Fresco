@@ -38,6 +38,11 @@ const cfg = document.getElementById('checkout-config').dataset;
   var card = elements.create("card", { style: style, hidePostalCode: true });
   card.mount("#card-element");
 
+  // keep the card text readable in both themes
+  new MutationObserver(function () {
+    card.update({ style: { base: { color: getComputedStyle(document.body).getPropertyValue('--text-main').trim() } } });
+  }).observe(document.body, { attributeFilter: ['data-theme'] });
+
   card.on('change', function (event) {
     var displayError = document.getElementById('card-errors');
     if (event.error) {

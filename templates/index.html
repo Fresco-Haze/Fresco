@@ -2,29 +2,27 @@
 
 {% block content %}
 <section class="hero">
-    <div
-        style="background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(244,63,94,0.1)); padding: 6px 16px; border-radius: 99px; display: inline-block; margin-bottom: 24px; font-weight: 600; font-size: 0.9rem; color: var(--primary);">
-        ✨ New: M-Pesa Integration Live
-    </div>
-    <h2>Secure Payments, <br><span style="color:var(--primary); text-shadow: 0 0 30px rgba(99,102,241,0.3);">Peace of
+    <h2>Secure Payments, <br><span style="color: var(--accent-text);">Peace of
             Mind.</span></h2>
     <p>Shop with confidence using our escrow-protected marketplace. Your money is held safely until you confirm
         delivery.</p>
     <div style="display: flex; gap: 16px; justify-content: center;">
         <a href="#products" class="btn btn-primary">Start Shopping</a>
+        {% if 'user_id' not in session %}
         <a href="{{ url_for('register') }}" class="btn"
             style="background: var(--bg-card); border: 1px solid var(--border-color);">Join Now</a>
+        {% endif %}
     </div>
 </section>
 
 <div class="card" style="margin-bottom: 40px;">
     <h3 id="products"
-        style="margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">Featured
+        style="margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">Featured
         Listings</h3>
 
     <div class="products-grid">
         {% for product in products %}
-        <div class="card" style="background-color: rgba(255,255,255,0.03); border:none;">
+        <div class="card" style="background: var(--bg-main);">
             <div class="product-image-placeholder" style="padding: 0; background: transparent; border: none;">
                 <img src="{{ url_for('static', filename='img/' + product.image_file) }}" alt="{{ product.name }}"
                     style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius);">
