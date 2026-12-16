@@ -17,11 +17,7 @@
         <div class="order-item">
             <div>
                 <h4 class="order-title">{{ order.product.name }}</h4>
-                <div class="fill">
-                    <h4>Order #{{ order.id }} - {{ order.product.name }}</h4>
-                    <p class="text-muted">Amount: Kshs {{ "%.2f"|format(order.amount) }} | Status: <span
-                            class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span></p>
-                </div>
+                <p class="text-muted">Order #{{ order.id }} &middot; Kshs {{ "%.2f"|format(order.amount) }}</p>
             </div>
 
             <div class="row-gap">

@@ -506,16 +506,6 @@ footer {
     font-weight: 700;
     color: var(--text-main);
 }
-.field-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-}
-.field-label-lg {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: 500;
-}
 .hint {
     color: var(--text-muted);
     font-weight: 400;
@@ -628,4 +618,66 @@ footer {
 nav a.nav-link.text-danger,
 .dropdown-content a.text-danger {
     color: var(--danger);
+}
+
+/* FORMS */
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.form-group input {
+    width: 100%;
+}
+
+/* ORDERS */
+.dashboard-grid {
+    display: grid;
+    gap: 16px;
+}
+.order-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+.status-badge {
+    padding: 4px 12px;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.status-Paid {
+    color: var(--warning);
+}
+.status-Completed {
+    color: var(--success);
+}
+.status-Failed,
+.status-Refunded {
+    color: var(--danger);
+}
+
+/* SPINNER */
+.spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--accent-text);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
