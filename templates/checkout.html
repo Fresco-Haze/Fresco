@@ -4,27 +4,6 @@
 
 {% block head_scripts %}
 <script src="https://js.stripe.com/v3/"></script>
-<style>
-  .StripeElement {
-    box-sizing: border-box;
-    height: 50px;
-    padding: 14px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius);
-    background-color: rgba(0, 0, 0, 0.2);
-    color: white;
-    margin-bottom: 20px;
-  }
-
-  .StripeElement--focus {
-    border-color: var(--primary);
-    background-color: rgba(0, 0, 0, 0.3);
-  }
-
-  .StripeElement--invalid {
-    border-color: var(--danger);
-  }
-</style>
 {% endblock %}
 
 {% block content %}
@@ -98,135 +77,12 @@
   </div>
 </div>
 
-<script>
-  // Tabs
-  function showPayment(method) {
-    if (method === 'card') {
-      document.getElementById('card-section').style.display = 'block';
-      document.getElementById('mpesa-section').style.display = 'none';
-      document.getElementById('btn-card').classList.add('btn-primary');
-      document.getElementById('btn-card').style.background = ''; // Reset inline
-      document.getElementById('btn-mpesa').style.opacity = '0.7';
-    } else {
-      document.getElementById('card-section').style.display = 'none';
-      document.getElementById('mpesa-section').style.display = 'block';
-      document.getElementById('btn-card').classList.remove('btn-primary');
-      document.getElementById('btn-card').style.background = 'var(--bg-card)';
-      document.getElementById('btn-mpesa').style.opacity = '1';
-    }
-  }
-
-  // Stripe
-  var stripe = Stripe("{{ stripe_public_key }}");
-  var elements = stripe.elements();
-  var style = {
-    base: {
-      color: "#ffffff",
-      fontFamily: '"Poppins", sans-serif',
-      fontSmoothing: "antialiased",
-      fontSize: "16px",
-      "::placeholder": {
-        color: "#94a3b8"
-      }
-    },
-    invalid: {
-      color: "#ef4444",
-      iconColor: "#ef4444"
-    }
-  };
-  var card = elements.create("card", { style: style, hidePostalCode: true });
-  card.mount("#card-element");
-
-  card.on('change', function (event) {
-    var displayError = document.getElementById('card-errors');
-    if (event.error) {
-      displayError.textContent = event.error.message;
-    } else {
-      displayError.textContent = '';
-    }
-  });
-
-  var form = document.getElementById('payment-form');
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    stripe.confirmCardPayment("{{ client_secret }}", {
-      payment_method: {
-        card: card,
-        billing_details: {
-          name: 'User {{ order.buyer_id }}'
-        }
-      }
-    }).then(function (result) {
-      if (result.error) {
-        var displayError = document.getElementById('card-errors');
-        displayError.textContent = result.error.message;
-      } else {
-        if (result.paymentIntent.status === 'succeeded' || result.paymentIntent.status === 'requires_capture') {
-          window.location.href = "{{ url_for('payment_success', order_id=order.id) }}";
-        }
-      }
-    });
-  });
-
-  // M-Pesa Logic
-  document.getElementById('mpesa-submit').addEventListener('click', function () {
-    const phone = document.getElementById('mpesa-phone').value;
-    const statusDiv = document.getElementById('mpesa-status');
-    const msg = document.getElementById('mpesa-msg');
-
-    if (!phone) {
-      alert("Please enter a phone number");
-      return;
-    }
-
-    statusDiv.style.display = 'block';
-    msg.textContent = "Initiating payment... Check your phone.";
-    msg.style.color = "var(--text-main)";
-
-    fetch("{{ url_for('pay_mpesa', order_id=order.id) }}", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ phone: phone })
-    })
-      .then(response => response.json())
-      .then(data => {
-        if (data.error) {
-          msg.textContent = "Error: " + data.error;
-          msg.style.color = "var(--danger)";
-        } else {
-          msg.textContent = "Request sent! Please check your phone to confirm.";
-          // Start polling
-          pollStatus();
-        }
-      })
-      .catch(err => {
-        msg.textContent = "System Error.";
-        msg.style.color = "var(--danger)";
-        console.error(err);
-      });
-  });
-
-  function pollStatus() {
-    let checks = 0;
-    const interval = setInterval(() => {
-      checks++;
-      if (checks > 60) { // Timeout after ~2 mins
-        clearInterval(interval);
-        return;
-      }
-
-      fetch("{{ url_for('check_order_status', order_id=order.id) }}")
-        .then(res => res.json())
-        .then(data => {
-          if (data.status === 'Paid') {
-            clearInterval(interval);
-            window.location.href = "{{ url_for('payment_success', order_id=order.id) }}";
-          }
-        });
-    }, 2000); // Check every 2s
-  }
-</script>
+<div id="checkout-config" hidden
+  data-key="{{ stripe_public_key }}"
+  data-secret="{{ client_secret }}"
+  data-buyer="{{ order.buyer_id }}"
+  data-success-url="{{ url_for('payment_success', order_id=order.id) }}"
+  data-mpesa-url="{{ url_for('pay_mpesa', order_id=order.id) }}"
+  data-status-url="{{ url_for('check_order_status', order_id=order.id) }}"></div>
+<script src="{{ url_for('static', filename='checkout.js') }}?v=4"></script>
 {% endblock %}

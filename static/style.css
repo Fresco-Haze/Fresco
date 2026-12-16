@@ -321,3 +321,23 @@ footer {
     color: var(--warning);
     border: 1px solid rgba(245, 158, 11, 0.2);
 }
+/* CHECKOUT */
+.StripeElement {
+    box-sizing: border-box;
+    height: 50px;
+    padding: 14px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius);
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+    margin-bottom: 20px;
+  }
+
+  .StripeElement--focus {
+    border-color: var(--primary);
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .StripeElement--invalid {
+    border-color: var(--danger);
+  }

@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=4">
     <!-- Stripe JS -->
     {% block head_scripts %}{% endblock %}
 </head>
@@ -84,50 +84,7 @@
         <p>&copy; 2025 Fresco. Secure Escrow Payments.</p>
     </footer>
 
-    <script>
-        // Dropdown Logic
-        function toggleDropdown() {
-            document.getElementById("myDropdown").classList.toggle("show");
-        }
-
-        // Close dropdown if clicked outside
-        window.onclick = function (event) {
-            if (!event.target.matches('.nav-btn')) {
-                var dropdowns = document.getElementsByClassName("dropdown-content");
-                for (var i = 0; i < dropdowns.length; i++) {
-                    var openDropdown = dropdowns[i];
-                    if (openDropdown.classList.contains('show')) {
-                        openDropdown.classList.remove('show');
-                    }
-                }
-            }
-        }
-
-        // Theme Toggle Logic
-        function toggleTheme() {
-            const body = document.body;
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-            body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-        }
-
-        function updateThemeIcon(theme) {
-            const icon = document.getElementById('theme-icon');
-            if (icon) {
-                icon.textContent = theme === 'light' ? '☀️' : '🌙';
-            }
-        }
-
-        // Load Saved Theme
-        (function () {
-            const savedTheme = localStorage.getItem('theme') || 'dark'; // Default to dark
-            document.body.setAttribute('data-theme', savedTheme);
-            updateThemeIcon(savedTheme);
-        })();
-    </script>
+    <script src="{{ url_for('static', filename='main.js') }}?v=4"></script>
 </body>
 
 </html>
