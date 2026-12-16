@@ -299,6 +299,11 @@ def pay_mpesa(order_id):
     order = Order.query.get(order_id)
     if not order:
         return {"error": "Order not found"}, 404
+
+    if order.buyer_id != session['user_id']:
+        return {"error": "Order not found"}, 404
+    if order.status not in ("Pending", "Failed"):
+        return {"error": "Order can't be paid"}, 400
         
     phone = request.json.get('phone')
     if not phone:
@@ -358,49 +363,50 @@ def mpesa_callback(token):
 @app.route('/check_order_status/<int:order_id>')
 def check_order_status(order_id):
     order = Order.query.get(order_id)
-    if order:
-        return {"status": order.status}
-    return {"status": "Unknown"}, 404
+    if not order or order.buyer_id != session.get('user_id'):
+        return {"status": "Unknown"}, 404
+    return {"status": order.status}
 
 @app.route('/payment_success/<int:order_id>')
 def payment_success(order_id):
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
     order = Order.query.get(order_id)
-    if not order:
+    if not order or order.buyer_id != session.get('user_id'):
         flash("Order not found.", "danger")
         return redirect(url_for('dashboard'))
-    
-    try:
-        intent = stripe.PaymentIntent.retrieve(order.stripe_payment_intent)
-        if intent.status in ['succeeded', 'requires_capture']:
-            order.status = "Paid"
-            db.session.commit()
-            flash("Payment authorized. Money held in escrow until delivery is confirmed.", "success")
-        else:
-            flash("Payment not completed. Status: " + intent.status, "warning")
-    except Exception as e:
-        flash("Error verifying payment: " + str(e), "danger")
-    except Exception as e:
-        flash("Error verifying payment: " + str(e), "danger")
+
+    if order.status == "Pending" and order.payment_method == "Card":
+        try:
+            intent = stripe.PaymentIntent.retrieve(order.stripe_payment_intent)
+            if intent.status in ['succeeded', 'requires_capture']:
+                order.status = "Paid"
+                db.session.commit()
+        except Exception as e:
+            print(f"Payment verification error: {e}")
+
+    if order.status == "Paid":
+        flash("Payment received. Held in escrow until delivery is confirmed.", "success")
+    else:
+        flash("Payment not confirmed yet.", "warning")
     return redirect(url_for('dashboard'))
 
 @app.route('/confirm_delivery/<int:order_id>', methods=['POST'])
 def confirm_delivery(order_id):
     order = Order.query.get(order_id)
-    if session['user_id'] != order.buyer_id:
+    if not order or order.buyer_id != session.get('user_id'):
         flash("Unauthorized!", "danger")
         return redirect(url_for('dashboard'))
-        
-    # Release Funds Logic
+
+    if order.status != "Paid" or order.is_frozen or order.is_disputed:
+        flash("This order can't be released.", "warning")
+        return redirect(url_for('dashboard'))
+
     if order.payment_method == 'Card':
         try:
             stripe.PaymentIntent.capture(order.stripe_payment_intent)
         except Exception as e:
             flash(f"Stripe Error: {e}", "danger")
             return redirect(url_for('dashboard'))
-            
-    # For M-Pesa, funds are already with seller (or held manually), just mark complete
+
     order.status = "Completed"
     db.session.commit()
     flash("Delivery confirmed, payment released!", "success")
