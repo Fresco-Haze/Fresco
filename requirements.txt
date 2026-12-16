@@ -4,3 +4,4 @@ Werkzeug
 stripe
 python-dotenv
 requests
+Flask-WTF

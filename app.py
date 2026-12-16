@@ -20,6 +20,7 @@ except ImportError:
 
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from flask_sqlalchemy import SQLAlchemy
+from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime, timezone
@@ -30,6 +31,8 @@ app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///database.db')
 db = SQLAlchemy(app)
+csrf = CSRFProtect(app)
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 stripe.api_key = os.environ.get("STRIPE_SECRET_KEY", "sk_test_YOUR_TEST_KEY")
 
@@ -356,6 +359,7 @@ def pay_mpesa(order_id):
         return {"error": err_msg}, 400
 
 @app.route('/mpesa/callback/<token>', methods=['POST'])
+@csrf.exempt
 def mpesa_callback(token):
     secret = os.environ.get("MPESA_CALLBACK_SECRET", "")
     if not secret or not hmac.compare_digest(token.encode(), secret.encode()):

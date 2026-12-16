@@ -51,6 +51,7 @@
                             %}
                             <form action="{{ url_for('admin_order_action', order_id=order.id, action='dispute') }}"
                                 method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="btn-sm btn btn-danger"
                                    >Flag Dispute</button>
                             </form>
@@ -60,6 +61,7 @@
                             <form
                                 action="{{ url_for('admin_order_action', order_id=order.id, action='resolve_dispute') }}"
                                 method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="btn-sm btn btn-primary"
                                    >Resolve</button>
                             </form>
@@ -68,6 +70,7 @@
                             {% if order.status == 'Paid' %}
                             <form action="{{ url_for('admin_order_action', order_id=order.id, action='release') }}"
                                 method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="btn-sm btn-green btn btn-primary"
                                    >Release</button>
                             </form>
@@ -76,6 +79,7 @@
                             {% if order.status == 'Paid' or (order.status == 'Pending' and order.payment_method == 'Card') %}
                             <form action="{{ url_for('admin_order_action', order_id=order.id, action='refund') }}"
                                 method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="btn-sm btn-outline btn"
                                    >Refund</button>
                             </form>

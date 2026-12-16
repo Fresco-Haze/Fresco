@@ -7,6 +7,7 @@
     <div class="full w-450 card">
         <h2 class="title-center">Create Account</h2>
         <form method="POST" action="{{ url_for('register') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-group">
                 <label for="username">Username</label>
                 <input type="text" name="username" placeholder="Choose a username" required>

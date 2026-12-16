@@ -25,6 +25,7 @@
 
                 {% if order.status == "Paid" %}
                 <form action="{{ url_for('confirm_delivery', order_id=order.id) }}" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button type="submit" class="btn-md btn btn-primary">
                         Confirm Delivery
                     </button>

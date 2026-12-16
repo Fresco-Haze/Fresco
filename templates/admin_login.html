@@ -8,6 +8,7 @@
     <p class="subtitle">Restricted Area</p>
 
     <form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="form-group">
             <label>Username</label>
             <input type="text" name="username" required>

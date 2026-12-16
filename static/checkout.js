@@ -93,7 +93,8 @@ const cfg = document.getElementById('checkout-config').dataset;
     fetch(cfg.mpesaUrl, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "X-CSRFToken": cfg.csrf
       },
       body: JSON.stringify({ phone: phone })
     })

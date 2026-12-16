@@ -81,8 +81,9 @@
   data-key="{{ stripe_public_key }}"
   data-secret="{{ client_secret }}"
   data-buyer="{{ order.buyer_id }}"
+  data-csrf="{{ csrf_token() }}"
   data-success-url="{{ url_for('payment_success', order_id=order.id) }}"
   data-mpesa-url="{{ url_for('pay_mpesa', order_id=order.id) }}"
   data-status-url="{{ url_for('check_order_status', order_id=order.id) }}"></div>
-<script src="{{ url_for('static', filename='checkout.js') }}?v=4"></script>
+<script src="{{ url_for('static', filename='checkout.js') }}?v=10"></script>
 {% endblock %}

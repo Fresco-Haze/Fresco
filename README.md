@@ -41,7 +41,7 @@ Order states: `Pending -> Paid -> Completed`, with `Failed` and `Refunded` as si
 
 ## Testing
 
-A pytest suite covers the M-Pesa callback, the escrow release rules, order ownership, admin actions and login. It uses an in-memory database and never calls Stripe or Daraja.
+A pytest suite covers the M-Pesa callback, the escrow release rules, order ownership, admin actions, CSRF protection and login. It uses an in-memory database and never calls Stripe or Daraja.
 
 ```
 .\venv\Scripts\python -m pip install -r requirements-dev.txt
@@ -87,5 +87,4 @@ Open http://127.0.0.1:5000. The admin login is at `/secret-admin-login`, usernam
 - M-Pesa refunds are manual. Card refunds only cancel a hold that has not been captured.
 - Card authorizations expire (typically after about 7 days), so late confirmations can fail.
 - No seller payouts or commission.
-- No CSRF protection on forms.
 - Each visit to checkout creates a new pending order.

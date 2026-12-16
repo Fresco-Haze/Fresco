@@ -15,6 +15,8 @@ os.environ.update(
 
 from app import Order, Product, User, app, db
 
+app.config["WTF_CSRF_ENABLED"] = False
+
 
 @pytest.fixture
 def client():
