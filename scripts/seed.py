@@ -1,3 +1,4 @@
+import secrets
 from app import app, db, Product, User
 from werkzeug.security import generate_password_hash
 
@@ -12,7 +13,7 @@ with app.app_context():
         seller = User(
             username="default_seller",
             email="seller@example.com",
-            password=generate_password_hash("password123"),
+            password=generate_password_hash(secrets.token_urlsafe(16)),
             is_admin=False
         )
         db.session.add(seller)
