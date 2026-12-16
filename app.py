@@ -433,7 +433,7 @@ def confirm_delivery(order_id):
     flash("Delivery confirmed, payment released!", "success")
     return redirect(url_for('dashboard'))
 
-@app.route('/logout')
+@app.route('/logout', methods=['POST'])
 def logout():
     session.clear()
     flash("You have been logged out.", "success")

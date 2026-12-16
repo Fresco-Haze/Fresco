@@ -616,7 +616,7 @@ footer {
     color: white;
 }
 nav a.nav-link.text-danger,
-.dropdown-content a.text-danger {
+.dropdown-content button.text-danger {
     color: var(--danger);
 }
 

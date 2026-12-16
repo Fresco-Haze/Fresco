@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=9">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=10">
     <!-- Stripe JS -->
     {% block head_scripts %}{% endblock %}
 </head>
@@ -54,7 +54,10 @@
                         {% endif %}
 
                         {% if 'user_id' in session %}
-                        <a href="{{ url_for('logout') }}" class="text-danger">Logout</a>
+                        <form method="post" action="{{ url_for('logout') }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="text-danger">Logout</button>
+                        </form>
                         {% else %}
                         <a href="{{ url_for('login') }}">Login</a>
                         <a href="{{ url_for('register') }}">Register</a>
