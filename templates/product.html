@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="product-layout card">
-    <div class="image-frame-lg product-image-placeholder"
+    <div class="fill image-lg product-image-placeholder"
        >
         <img src="{{ url_for('static', filename='img/' + product.image_file) }}" alt="{{ product.name }}"
             class="cover-shadow">
@@ -19,7 +19,7 @@
         </p>
 
         {% if 'user_id' in session %}
-        <a href="{{ url_for('checkout_page', product_id=product.id) }}" class="btn-buy btn btn-primary"
+        <a href="{{ url_for('checkout_page', product_id=product.id) }}" class="btn-lg full btn btn-primary"
            >
             Buy Now with Escrow
         </a>

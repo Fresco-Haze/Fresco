@@ -2,7 +2,7 @@
 
 {% block content %}
 <section class="hero">
-    <h2>Secure Payments, <br><span class="hero-accent">Peace of
+    <h2>Secure Payments, <br><span class="text-accent">Peace of
             Mind.</span></h2>
     <p>Shop with confidence using our escrow-protected marketplace. Your money is held safely until you confirm
         delivery.</p>
@@ -23,7 +23,7 @@
     <div class="products-grid">
         {% for product in products %}
         <div class="surface card">
-            <div class="image-frame product-image-placeholder">
+            <div class="product-image-placeholder">
                 <img src="{{ url_for('static', filename='img/' + product.image_file) }}" alt="{{ product.name }}"
                     class="cover">
             </div>

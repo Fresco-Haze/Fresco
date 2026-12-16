@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=6">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=7">
     <!-- Stripe JS -->
     {% block head_scripts %}{% endblock %}
 </head>
@@ -21,7 +21,7 @@
         <nav>
             <!-- Left Side: Logo & Links -->
             <div class="row-lg">
-                <h1><a href="{{ url_for('index') }}" class="plain-link">Fresco</a></h1>
+                <h1><a href="{{ url_for('index') }}">Fresco</a></h1>
 
                 {% if 'user_id' in session %}
                 <div class="row-links">
@@ -84,7 +84,7 @@
         <p>&copy; 2025 Fresco. Secure Escrow Payments.</p>
     </footer>
 
-    <script src="{{ url_for('static', filename='main.js') }}?v=6"></script>
+    <script src="{{ url_for('static', filename='main.js') }}?v=7"></script>
 </body>
 
 </html>

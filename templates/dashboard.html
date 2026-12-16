@@ -28,7 +28,7 @@
                 <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
 
                 {% if order.status == "Paid" %}
-                <form action="{{ url_for('confirm_delivery', order_id=order.id) }}" method="post" class="no-margin">
+                <form action="{{ url_for('confirm_delivery', order_id=order.id) }}" method="post">
                     <button type="submit" class="btn-md btn btn-primary">
                         Confirm Delivery
                     </button>

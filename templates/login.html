@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="center-form">
-    <div class="card-form card">
+    <div class="full w-450 card">
         <h2 class="title-center">Welcome Back</h2>
         <form method="POST" action="{{ url_for('login') }}">
             <div class="form-group">
@@ -17,7 +17,7 @@
                 <input type="password" name="password" placeholder="Enter your password" required>
             </div>
 
-            <button type="submit" class="btn-block btn btn-primary">Log In</button>
+            <button type="submit" class="btn-block full btn btn-primary">Log In</button>
         </form>
         <p class="form-footer">
             Don't have an account? <a href="{{ url_for('register') }}" class="text-accent">Sign Up</a>

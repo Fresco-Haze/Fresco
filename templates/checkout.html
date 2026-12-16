@@ -8,7 +8,7 @@
 
 {% block content %}
 <div class="center-page">
-  <div class="card-checkout card">
+  <div class="full w-500 card">
     <h2 class="title-checkout">Secure Checkout</h2>
     <p class="buyer">
       Buying: <strong>{{ order.product.name }}</strong>
@@ -34,7 +34,7 @@
 
     <div class="pay-tabs">
       <button id="btn-card" class="fill btn btn-primary" onclick="showPayment('card')">Credit Card</button>
-      <button id="btn-mpesa" class="tab-mpesa btn"
+      <button id="btn-mpesa" class="btn-green fill btn"
         onclick="showPayment('mpesa')">M-Pesa</button>
     </div>
 
@@ -49,7 +49,7 @@
         <!-- We'll put the error messages in this element -->
         <div id="card-errors" role="alert" class="card-errors"></div>
 
-        <button id="submit" class="btn-pay btn btn-primary">
+        <button id="submit" class="btn-lg full btn btn-primary">
           Confirm Card Payment
         </button>
       </form>
@@ -61,7 +61,7 @@
         <label for="mpesa-phone" class="field-label-lg">M-Pesa Phone Number</label>
         <input type="text" id="mpesa-phone" placeholder="07XX XXX XXX" required>
       </div>
-      <button id="mpesa-submit" class="btn-mpesa btn"
+      <button id="mpesa-submit" class="btn-green btn-lg full btn"
        >
         Pay with M-Pesa
       </button>
