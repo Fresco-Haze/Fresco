@@ -6,7 +6,10 @@ from datetime import datetime
 def get_mpesa_access_token():
     consumer_key = os.environ.get('DARAJA_CONSUMER_KEY')
     consumer_secret = os.environ.get('DARAJA_CONSUMER_SECRET')
-    api_url = "https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials"
+    
+    env = os.environ.get('MPESA_ENVIRONMENT', 'sandbox')
+    base_url = "https://api.safaricom.co.ke" if env == 'production' else "https://sandbox.safaricom.co.ke"
+    api_url = f"{base_url}/oauth/v1/generate?grant_type=client_credentials"
     
     if not consumer_key or not consumer_secret:
         print("M-Pesa credentials missing.")
@@ -38,7 +41,10 @@ def mpesa_stk_push(phone_number, amount, account_reference="Fresco Shop"):
     if not access_token:
         return {"error": "Failed to get access token. Check credentials or network."}
 
-    api_url = "https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest"
+    env = os.environ.get('MPESA_ENVIRONMENT', 'sandbox')
+    base_url = "https://api.safaricom.co.ke" if env == 'production' else "https://sandbox.safaricom.co.ke"
+    api_url = f"{base_url}/mpesa/stkpush/v1/processrequest"
+    
     business_short_code = os.environ.get('DARAJA_SHORTCODE', '174379')
     passkey = os.environ.get('DARAJA_PASSKEY')
     
@@ -50,7 +56,7 @@ def mpesa_stk_push(phone_number, amount, account_reference="Fresco Shop"):
     password = base64.b64encode(password_str.encode()).decode('utf-8')
     
     # Callback URL (Must be https and public)
-    callback_url = os.environ.get('DARAJA_CALLBACK_URL', 'https://example.com/callback') 
+    callback_url = os.environ.get('DARAJA_CALLBACK_URL', 'https://example.com/mpesa/callback').rstrip('/') + '/' + os.environ.get('MPESA_CALLBACK_SECRET', '')
 
     payload = {
         "BusinessShortCode": business_short_code,

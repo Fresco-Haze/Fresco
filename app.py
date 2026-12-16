@@ -1,6 +1,7 @@
 
 import os
 import stripe
+import hmac
 
 # Robust .env loader
 try:
@@ -332,36 +333,28 @@ def pay_mpesa(order_id):
         err_msg = response.get("error") or response.get("errorMessage") or "Failed to initiate payment"
         return {"error": err_msg}, 400
 
-@app.route('/mpesa/callback', methods=['POST'])
-def mpesa_callback():
-    data = request.json
-    # Process callback data
-    print("M-Pesa Callback:", data)
-    
+@app.route('/mpesa/callback/<token>', methods=['POST'])
+def mpesa_callback(token):
+    secret = os.environ.get("MPESA_CALLBACK_SECRET", "")
+    if not secret or not hmac.compare_digest(token.encode(), secret.encode()):
+        return "Not found", 404
+
     try:
-        stk_callback = data['Body']['stkCallback']
-        checkout_request_id = stk_callback['CheckoutRequestID']
-        result_code = stk_callback['ResultCode']
-        
-        order = Order.query.filter_by(mpesa_checkout_request_id=checkout_request_id).first()
-        if order:
-            if result_code == 0:
-                order.status = "Paid"
-                # Extract receipt number if needed from CallbackMetadata
-                items = stk_callback['CallbackMetadata']['Item']
-                for item in items:
-                    if item['Name'] == 'MpesaReceiptNumber':
-                        order.mpesa_receipt = item['Value']
-                        break
+        stk = request.json['Body']['stkCallback']
+        order = Order.query.filter_by(mpesa_checkout_request_id=stk['CheckoutRequestID']).first()
+        if order and order.status in ("Pending", "Failed"):
+            if stk['ResultCode'] == 0:
+                meta = {i['Name']: i.get('Value') for i in stk['CallbackMetadata']['Item']}
+                if float(meta['Amount']) >= int(order.amount):
+                    order.status = "Paid"
+                    order.mpesa_receipt = meta['MpesaReceiptNumber']
             else:
-                order.status = "Failed" # or Pending
+                order.status = "Failed"
             db.session.commit()
-            
     except Exception as e:
         print(f"Callback processing error: {e}")
-        
     return "OK"
-    
+
 @app.route('/check_order_status/<int:order_id>')
 def check_order_status(order_id):
     order = Order.query.get(order_id)
